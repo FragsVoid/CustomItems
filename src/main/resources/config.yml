@@ -1,0 +1,4 @@
+events:
+  onConsume:
+    johny_walker:
+      - "effect:"

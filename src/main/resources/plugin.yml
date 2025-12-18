@@ -1,0 +1,7 @@
+name: CustomItems
+version: '1.0'
+main: org.frags.customItems.CustomItems
+api-version: '1.21'
+commands:
+  customitems:
+    description: "Main command"
