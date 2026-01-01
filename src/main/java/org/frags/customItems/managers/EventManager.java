@@ -17,11 +17,12 @@ public class EventManager {
 
     public EventManager(CustomItems plugin) {
         this.plugin = plugin;
-        loadEvents();
+        load();
     }
 
 
-    private void loadEvents() {
+    public void load() {
+        eventsMap.clear();
         for (String eventKey : plugin.getConfig().getConfigurationSection("events").getKeys(false)) {
             ConfigurationSection eventSection = plugin.getConfig().getConfigurationSection("events." + eventKey);
             if (eventSection == null) continue;

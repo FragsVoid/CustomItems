@@ -5,3 +5,5 @@ api-version: '1.21'
 commands:
   customitems:
     description: "Main command"
+  mini:
+    description: "translator"

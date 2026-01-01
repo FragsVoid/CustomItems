@@ -32,6 +32,10 @@ tasks {
     }
 }
 
+tasks.named('jar') {
+    destinationDirectory = file("C:\\Users\\adriw\\Desktop\\servers\\survival\\plugins")
+}
+
 publishing {
     publications {
         mavenJava(MavenPublication) {

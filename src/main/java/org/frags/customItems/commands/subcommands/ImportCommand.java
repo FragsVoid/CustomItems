@@ -5,6 +5,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.frags.customItems.CustomItems;
 import org.frags.customItems.commands.SubCommand;
@@ -51,12 +52,13 @@ public class ImportCommand extends SubCommand {
             player.sendMessage("You need to have an item in your hand");
             return;
         }
-
-        item.getItemMeta().getPersistentDataContainer().set(CustomItems.customkey, PersistentDataType.STRING, itemId);
+        ItemMeta meta = item.getItemMeta();
+        meta.getPersistentDataContainer().set(CustomItems.customkey, PersistentDataType.STRING, itemId);
+        item.setItemMeta(meta);
 
         FileConfiguration config = plugin.getItemsFile().getConfig();
 
-        String path = "items." + itemId + ".bytes";
+        String path = "items." + itemId;
         byte[] serializedItem = item.serializeAsBytes();
 
         String serializedBytes = Base64.getEncoder().encodeToString(serializedItem);
