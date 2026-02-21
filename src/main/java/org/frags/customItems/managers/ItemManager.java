@@ -38,6 +38,13 @@ public class ItemManager implements ItemProvider {
         return item.clone();
     }
 
+    @Override
+    public boolean isItem(ItemStack item) {
+        if (item == null || item.getItemMeta() == null) return false;
+
+        return item.getItemMeta().getPersistentDataContainer().has(CustomItems.customkey, PersistentDataType.STRING);
+    }
+
     public Set<String> getAllIds() {
         return itemMap.keySet();
     }

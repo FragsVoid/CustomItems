@@ -7,4 +7,6 @@ public interface ItemProvider {
     ItemStack getItem(String id);
 
     String getItemId(ItemStack item);
+
+    boolean isItem(ItemStack item);
 }

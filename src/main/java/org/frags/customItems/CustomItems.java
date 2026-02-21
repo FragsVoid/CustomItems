@@ -7,6 +7,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.frags.customItems.commands.MainCommand;
 import org.frags.customItems.commands.MiniCommand;
 import org.frags.customItems.files.TemplateFile;
+import org.frags.customItems.listeners.BlockPlaceListener;
 import org.frags.customItems.listeners.ItemActionListener;
 import org.frags.customItems.listeners.JoinListener;
 import org.frags.customItems.listeners.MenuListener;
@@ -28,8 +29,6 @@ public final class CustomItems extends JavaPlugin {
     public MiniMessage miniMessage = MiniMessage.miniMessage();
 
     private Map<String, String> cachedMessages = new HashMap<>();
-
-    private static final Map<Player, PlayerMenuUtility> playerMenuUtilityMap = new HashMap<>();
 
     private TemplateFile messagesFile;
     private TemplateFile itemsFile;
@@ -53,6 +52,7 @@ public final class CustomItems extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new JoinListener(this), this);
         getServer().getPluginManager().registerEvents(new MenuListener(this), this);
         getServer().getPluginManager().registerEvents(new MenuManagerListener(), this);
+        getServer().getPluginManager().registerEvents(new BlockPlaceListener(this), this);
         getServer().getPluginManager().registerEvents(menuManager, this);
     }
 
@@ -89,17 +89,6 @@ public final class CustomItems extends JavaPlugin {
         for (String key : messagesFile.getConfig().getKeys(false)) {
             String message = messagesFile.getConfig().getString(key);
             cachedMessages.put(key, message);
-        }
-    }
-
-    public static PlayerMenuUtility getPlayerMenuUtility(Player p) {
-        if (!(playerMenuUtilityMap.containsKey(p))) {
-            PlayerMenuUtility playerMenuUtility = new PlayerMenuUtility(p);
-            playerMenuUtilityMap.put(p, playerMenuUtility);
-
-            return playerMenuUtility;
-        } else {
-            return playerMenuUtilityMap.get(p);
         }
     }
 

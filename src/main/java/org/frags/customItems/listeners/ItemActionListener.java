@@ -1,5 +1,9 @@
 package org.frags.customItems.listeners;
 
+import org.bukkit.Material;
+import org.bukkit.Sound;
+import org.bukkit.block.Block;
+import org.bukkit.block.data.Ageable;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -52,6 +56,38 @@ public class ItemActionListener implements Listener {
             for (Action action : actions) {
                 action.execute(player);
             }
+        }
+    }
+
+    @EventHandler
+    public void onBoneMeal(PlayerInteractEvent event) {
+        if (event.getAction() != org.bukkit.event.block.Action.RIGHT_CLICK_BLOCK) return;
+
+        ItemStack item = event.getItem();
+        if (item == null || item.getType() != Material.BONE_MEAL) return;
+
+        String itemId = itemProvider.getItemId(item);
+        if (itemId == null) return;
+        if (!itemId.equalsIgnoreCase("vigor_fosilificado")) return;
+
+        Block block = event.getClickedBlock();
+        if (block == null) return;
+
+        if (block.getBlockData() instanceof Ageable ageable) {
+            if (ageable.getAge() == ageable.getMaximumAge()) return;
+
+            ageable.setAge(ageable.getMaximumAge());
+            block.setBlockData(ageable);
+
+            block.getWorld().spawnParticle(org.bukkit.Particle.HAPPY_VILLAGER, block.getLocation().add(0.5, 0.5, 0.5), 15, 0.3, 0.3, 0.3);
+            block.getWorld().playSound(block.getLocation(), Sound.ITEM_BONE_MEAL_USE, 1.0f, 1.0f);
+
+            Player player = event.getPlayer();
+            if (player.getGameMode() != org.bukkit.GameMode.CREATIVE) {
+                item.setAmount(item.getAmount() - 1);
+            }
+
+            event.setCancelled(true);
         }
     }
 
